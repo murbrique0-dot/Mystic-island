@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mystic Island — Royaume d'Émeraude</title>
+<meta name="description" content="Explore le Royaume d'Émeraude dans Mystic Island.">
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,Segoe UI,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#091b22;color:#fff}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;padding:18px;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 8px #07151acc}
+.panel{background:linear-gradient(135deg,#0d2525dd,#102c36cc);border:1px solid #b9e4c455;border-radius:14px;padding:12px 15px;box-shadow:0 8px 28px #0005;backdrop-filter:blur(8px);width:max-content;max-width:min(92vw,380px)}
+#top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#brand{font-weight:900;letter-spacing:.16em;color:#c6f2c5;font-size:13px}#zone{font-size:20px;font-weight:800;margin-top:4px}#objective{font-size:12px;color:#d3e6db;margin-top:4px}#crystals{font-weight:800;color:#ffe79a;font-size:14px}#hint{align-self:center;text-align:center;font-size:13px;max-width:90vw}#bottom{display:flex;justify-content:space-between;align-items:end;gap:10px;font-size:12px;color:#d6e9df}#help{line-height:1.7}button{pointer-events:auto;border:1px solid #d9f5df66;background:#163b36dd;color:white;border-radius:12px;padding:10px 14px;font-weight:700}button:active{transform:scale(.96)}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#06151dcc,#06151dee);padding:20px;z-index:5}#start .panel{width:min(520px,94vw);text-align:center;padding:28px}h1{font-size:clamp(28px,7vw,48px);margin:4px 0;color:#d2f6cb;letter-spacing:.06em}#start p{line-height:1.6;color:#d8e9df}#start button{font-size:16px;padding:13px 22px;background:#427c50;margin-top:8px}#mobile{display:none;position:fixed;inset:auto 14px 18px;justify-content:space-between;align-items:end;pointer-events:none}#pad,#actions{display:grid;gap:6px;pointer-events:auto}#pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,44px)}#pad button,#actions button{padding:5px;background:#102d2dcc;touch-action:none}#actions{grid-template-columns:repeat(2,54px)}#toast{position:fixed;left:50%;top:23%;transform:translateX(-50%);font-weight:800;background:#102c28eF;border:1px solid #d8efb877;border-radius:12px;padding:12px 18px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90vw}#cross{position:fixed;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff9;pointer-events:none}
+@media(max-width:700px){#mobile{display:flex}#help{display:none}#top{align-items:start}#zone{font-size:17px}#hint{margin-bottom:130px}#bottom{align-items:end}}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div id="top"><div class="panel"><div id="brand">MYSTIC ISLAND</div><div id="zone">Royaume d'Émeraude</div><div id="objective">Objectif : retrouve les cristaux émeraude</div></div><div class="panel" id="crystals">✧ Cristaux : <span id="count">0</span> / 5</div></div>
+ <div id="hint" class="panel">Explore l'île et approche-toi des cristaux lumineux.</div>
+ <div id="bottom"><div class="panel" id="help">Déplacement : ZQSD / WASD<br>Saut : ESPACE · Courir : MAJ<br>Caméra : souris ou glisser</div><div class="panel">Prototype navigateur · Démo 3D</div></div>
+</div>
+<div id="toast"></div><div id="cross"></div>
+<div id="mobile"><div id="pad"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div><div id="actions"><button data-key="Space">SAUT</button><button data-key="ShiftLeft">RUN</button></div></div>
+<div id="start"><div class="panel"><div id="brand">UNE AVENTURE COMMENCE</div><h1>MYSTIC ISLAND</h1><p>Bienvenue dans le <b>Royaume d'Émeraude</b>.<br>Explore Valdor, parle à Aelys, trouve les 5 cristaux et active le portail ancien.</p><p style="font-size:12px">PC : ZQSD / WASD · Espace pour sauter · souris pour tourner la caméra<br>Mobile : boutons à l'écran · glisse sur l'écran pour tourner la caméra</p><button id="play">ENTRER DANS LE ROYAUME</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c9d4);scene.fog=new THREE.Fog(0x91c9d4,42,135);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff6ff,0x526344,2.0));const sun=new THREE.DirectionalLight(0xfff0cf,3.1);sun.position.set(-25,45,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
+const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const grass=mat(0x4b965a),darkGrass=mat(0x286747),stone=mat(0x8c9b91),roof=mat(0x704a3e),wood=mat(0x704c32),gold=mat(0xe6bd69),leaf=mat(0x286d4c),leaf2=mat(0x448d56),water=mat(0x43a9b2,.3);
+const ground=new THREE.Mesh(new THREE.CylinderGeometry(54,58,7,64),grass);ground.position.y=-3.5;ground.receiveShadow=true;scene.add(ground);
+const top=new THREE.Mesh(new THREE.CircleGeometry(53,64),grass);top.rotation.x=-Math.PI/2;top.position.y=.02;top.receiveShadow=true;scene.add(top);
+// rolling hills
+for(let i=0;i<28;i++){let a=i*2.399,r=22+(i%5)*5;let h=3+(i%4)*1.8;let m=new THREE.Mesh(new THREE.SphereGeometry(1,12,9),i%3?grass:darkGrass);m.scale.set(7+(i%3)*2,h,6+(i%4));m.position.set(Math.cos(a)*r,h*.25,Math.sin(a)*r);m.castShadow=true;m.receiveShadow=true;scene.add(m)}
+// stream winding across island
+const river=new THREE.Mesh(new THREE.TorusGeometry(19,1.25,8,100,2.3),water);river.rotation.x=Math.PI/2;river.rotation.z=.55;river.position.set(-5,.18,4);river.scale.set(1.45,1,.8);scene.add(river);
+// distant mountains
+for(let i=0;i<13;i++){const a=i/13*Math.PI*2;const m=new THREE.Mesh(new THREE.ConeGeometry(7+(i%3)*2,15+(i%4)*4,6),mat(i%2?0x668b83:0x789b91));m.position.set(Math.cos(a)*43,6,Math.sin(a)*43);m.castShadow=true;scene.add(m)}
+// paths
+function path(x,z,w,d){const p=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),mat(0xc4b58b));p.position.set(x,.12,z);scene.add(p)}
+path(0,12,5,30);path(0,-4,27,4);path(13,-4,18,3);
+// castle in Valdor
+function box(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+box(0,2,-28,22,4,2,stone);box(-10,2,-18,2,4,20,stone);box(10,2,-18,2,4,20,stone);box(0,4,-18,18,1,2,stone);
+function tower(x,z,h=12){const t=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.2,h,8),stone);t.position.set(x,h/2,z);t.castShadow=true;scene.add(t);const cap=new THREE.Mesh(new THREE.ConeGeometry(2.5,3,8),roof);cap.position.set(x,h+1.5,z);cap.castShadow=true;scene.add(cap)}
+tower(-10,-28,12);tower(10,-28,12);tower(-10,-8,9);tower(10,-8,9);
+box(0,3,-24,9,6,7,stone);const castleRoof=new THREE.Mesh(new THREE.ConeGeometry(7,5,4),roof);castleRoof.position.set(0,8.5,-24);castleRoof.rotation.y=Math.PI/4;scene.add(castleRoof);
+box(0,1,-20,.9,2,.3,wood);
+// houses
+function house(x,z,s=1){box(x,1*s,z,4*s,2*s,3.5*s,mat(0xe2d2aa));const r=new THREE.Mesh(new THREE.ConeGeometry(3.2*s,2.2*s,4),roof);r.position.set(x,3*s,z);r.rotation.y=Math.PI/4;r.castShadow=true;scene.add(r);box(x,0.8*s,z+1.77*s,.9*s,1.6*s,.12,wood)}
+house(-13,3,1);house(13,4,1.1);house(-16,12,.8);house(16,13,.85);house(-8,20,.9);
+// fountain
+const fountain=new THREE.Mesh(new THREE.CylinderGeometry(3,3.3,.6,16),stone);fountain.position.set(12,0.35,-2);scene.add(fountain);const fwater=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,.12,20),water);fwater.position.set(12,.72,-2);scene.add(fwater);const spire=new THREE.Mesh(new THREE.CylinderGeometry(.3,.55,2,8),gold);spire.position.set(12,1.7,-2);scene.add(spire);
+// trees
+function tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25*s,.45*s,3*s,7),wood);trunk.position.set(x,1.5*s,z);trunk.castShadow=true;scene.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((2.0-j*.18)*s,1),j===1?leaf2:leaf);crown.position.set(x,(3+j*.9)*s,z);crown.castShadow=true;scene.add(crown)}}
+for(let i=0;i<54;i++){const a=i*2.4,r=27+(i%7)*3,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<19&&z>-32&&z<23)continue;tree(x,z,.7+(i%4)*.15)}
+// player stylized adventurer
+const player=new THREE.Group();scene.add(player);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.95,5,8),mat(0x2b5680));body.position.y=1.25;body.castShadow=true;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),mat(0xf0c9a1));head.position.y=2.15;head.castShadow=true;player.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.4,12,8),mat(0x49352c));hair.scale.set(1,.65,1);hair.position.set(0,2.42,-.05);player.add(hair);const cape=new THREE.Mesh(new THREE.ConeGeometry(.58,1.25,5),mat(0x9b3437));cape.position.set(0,1.05,-.48);cape.rotation.x=-.2;player.add(cape);const sword=new THREE.Mesh(new THREE.BoxGeometry(.1,.95,.13),gold);sword.position.set(.58,1.1,.15);sword.rotation.z=-.25;player.add(sword);player.position.set(0,0,17);
+const npc=new THREE.Group();scene.add(npc);const nb=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,4,8),mat(0x8b4d9e));nb.position.y=1.1;npc.add(nb);const nh=new THREE.Mesh(new THREE.SphereGeometry(.35,12,10),mat(0xf2c6a2));nh.position.y=2;npc.add(nh);const nHair=new THREE.Mesh(new THREE.SphereGeometry(.39,12,8),mat(0x30284b));nHair.position.set(0,2.2,-.03);npc.add(nHair);npc.position.set(4,0,8);
+const crystals=[];const crystalPositions=[[-17,1,-1],[18,1,17],[-22,1,19],[24,1,-15],[0,1,-39]];
+for(const [x,y,z] of crystalPositions){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.OctahedronGeometry(.9),new THREE.MeshStandardMaterial({color:0x69ffe0,emissive:0x1a9c7a,emissiveIntensity:1.8,metalness:.25,roughness:.2}));c.position.y=1.3;c.castShadow=true;g.add(c);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.045,8,24),gold);ring.rotation.x=Math.PI/2;ring.position.y=1.25;g.add(ring);g.position.set(x,0,z);scene.add(g);crystals.push({g,got:false})}
+// portal
+const portal=new THREE.Group();scene.add(portal);portal.position.set(0,0,-44);const frame=new THREE.Mesh(new THREE.TorusGeometry(3.1,.35,12,32),gold);frame.position.y=3.2;portal.add(frame);const inner=new THREE.Mesh(new THREE.CircleGeometry(2.8,32),new THREE.MeshBasicMaterial({color:0x4bd7ca,transparent:true,opacity:.18,side:THREE.DoubleSide}));inner.position.y=3.2;portal.add(inner);for(let x of [-3.2,3.2]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.3,.5,6.4,8),stone);p.position.set(x,3.2,0);portal.add(p)}portal.visible=false;
+let collected=0,started=false,yVel=0,onGround=true,angle=0,pitch=.25,toastTimer=0,dialogue=false;const keys={};const hint=document.getElementById('hint'),toast=document.getElementById('toast');
+function say(t){toast.textContent=t;toast.style.opacity=1;toastTimer=2.8}
+function updateUI(){document.getElementById('count').textContent=collected;document.getElementById('objective').textContent=collected<5?'Objectif : retrouve les 5 cristaux émeraude':'Objectif : rejoins le portail ancien';}
+addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code==='KeyE'&&started){if(player.position.distanceTo(npc.position)<4){dialogue=!dialogue;hint.textContent=dialogue?'Aelys : « Les cinq cristaux réveilleront le portail. Explore l’île, ils sont cachés dans tout le royaume ! »':'Approche-toi d’Aelys et appuie sur E pour lui parler.';say(dialogue?'Aelys te confie une mission !':'Bonne exploration !')}else if(player.position.distanceTo(portal.position)<5&&collected===5){say('Le portail est activé ! Démo terminée — bravo, aventurier !');hint.textContent='Tu as terminé la première exploration du Royaume d’Émeraude.'}}});
+addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY});addEventListener('pointerup',()=>dragging=false);addEventListener('pointermove',e=>{if(!dragging||!started)return;angle-=(e.clientX-lastX)*.006;pitch=Math.max(-.05,Math.min(.75,pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});
+document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none';say('Bienvenue ! Trouve Aelys près de la fontaine.');};
+const clock=new THREE.Clock();const forward=new THREE.Vector3(),right=new THREE.Vector3(),move=new THREE.Vector3();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
+crystals.forEach((o,i)=>{if(!o.got){o.g.rotation.y+=dt*1.2;o.g.position.y=Math.sin(t*2+i)*.18;const d=player.position.distanceTo(o.g.position);if(d<2.1){o.got=true;scene.remove(o.g);collected++;updateUI();say('Cristal émeraude récupéré !');if(collected===5){portal.visible=true;say('Les 5 cristaux sont réunis ! Le portail est ouvert.')}}}});
+npc.rotation.y=Math.sin(t*.7)*.2;portal.rotation.y=Math.sin(t*.5)*.08;
+if(started){forward.set(-Math.sin(angle),0,-Math.cos(angle));right.set(Math.cos(angle),0,-Math.sin(angle));move.set(0,0,0);if(keys.KeyW||keys.KeyZ||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.KeyQ||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize();const speed=(keys.ShiftLeft||keys.ShiftRight?11:7)*dt;player.position.addScaledVector(move,speed);player.rotation.y=Math.atan2(move.x,move.z)}if((keys.Space)&&onGround){yVel=8;onGround=false}yVel-=19*dt;player.position.y+=yVel*dt;if(player.position.y<0){player.position.y=0;yVel=0;onGround=true}const radius=Math.hypot(player.position.x,player.position.z);if(radius>49){player.position.x*=49/radius;player.position.z*=49/radius}
+if(player.position.distanceTo(npc.position)<4&&!dialogue){hint.textContent='Appuie sur E pour parler à Aelys';}else if(player.position.distanceTo(portal.position)<5&&collected===5){hint.textContent='Appuie sur E pour traverser le portail ancien';}else if(!dialogue){hint.textContent=collected<5?'Explore l’île : les cristaux brillent près des chemins et dans la nature.':'Les cinq cristaux sont réunis. Rejoins le portail au nord !'}
+}
+const target=new THREE.Vector3(player.position.x,player.position.y+1.6,player.position.z);const dist=8.5;const desired=new THREE.Vector3(target.x+Math.sin(angle)*dist,target.y+3.5+pitch*5,target.z+Math.cos(angle)*dist);camera.position.lerp(desired,.12);camera.lookAt(target);
+if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toast.style.opacity=0}
+renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
