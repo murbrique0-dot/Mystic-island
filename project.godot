@@ -5,7 +5,7 @@ config/name="Mystic Island"
 run/main_scene="res://scenes/main.tscn"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.36, 0.63, 0.82, 1)
