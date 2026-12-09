@@ -20,13 +20,32 @@
 </div>
 <div id="toast"></div><div id="cross"></div>
 <div id="mobile"><div id="pad"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div><div id="actions"><button data-key="Space">SAUT</button><button data-key="ShiftLeft">RUN</button></div></div>
-<div id="start"><div class="panel"><div id="brand">UNE AVENTURE COMMENCE</div><h1>MYSTIC ISLAND</h1><p>Bienvenue dans le <b>Royaume d'Émeraude</b>.<br>Explore Valdor, parle à Aelys, trouve les 5 cristaux et active le portail ancien.</p><p style="font-size:12px">PC : ZQSD / WASD · Espace pour sauter · souris pour tourner la caméra<br>Mobile : boutons à l'écran · glisse sur l'écran pour tourner la caméra</p><button id="play">ENTRER DANS LE ROYAUME</button></div></div>
+<div id="start"><div class="panel"><div id="brand">UNE AVENTURE COMMENCE</div><h1>MYSTIC ISLAND</h1><p>Bienvenue dans le <b>Royaume d'Émeraude</b>.<br>Explore Valdor, parle à Aelys, trouve les 5 cristaux et active le portail ancien.</p><p style="font-size:12px">PC : ZQSD / WASD · Espace pour sauter · souris pour tourner la caméra<br>Mobile : boutons à l'écran · glisse sur l'écran pour tourner la caméra</p><button id="play" type="button" onclick="startMysticIsland()">ENTRER DANS LE ROYAUME</button></div></div>
 <script>
 window.__mysticStarted = false;
-document.getElementById('play').addEventListener('click', function () {
+window.startMysticIsland = function () {
   window.__mysticStarted = true;
-  document.getElementById('start').style.display = 'none';
+  const screen = document.getElementById('start');
+  const button = document.getElementById('play');
+  if (screen) screen.style.display = 'none';
+  if (button) button.blur();
   window.dispatchEvent(new Event('mystic-start'));
+};
+window.addEventListener('unhandledrejection', function () {
+  const screen = document.getElementById('start');
+  if (screen) {
+    screen.style.display = 'grid';
+    const p = screen.querySelector('p');
+    if (p) p.textContent = "Le moteur 3D n'a pas pu se charger. Vérifie ta connexion Internet puis recharge la page.";
+  }
+});
+window.addEventListener('error', function () {
+  const screen = document.getElementById('start');
+  if (screen) {
+    screen.style.display = 'grid';
+    const p = screen.querySelector('p');
+    if (p) p.textContent = "Une erreur empêche le jeu de démarrer. Recharge la page et réessaie.";
+  }
 });
 </script>
 <script type="module">
