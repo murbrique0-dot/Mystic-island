@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mystic Island — Les cinq îles</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d58a;--ink:#08131f}*{box-sizing:border-box}body{margin:0;background:#071421;color:#fff;font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.screen{min-height:100vh;display:none}.screen.active{display:flex}.map-screen{align-items:center;justify-content:center;flex-direction:column;padding:28px 18px;background:radial-gradient(ellipse at 50% 35%,#24516a 0,#102b40 48%,#071421 100%);overflow:hidden;position:relative}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#a9d9e5;font-size:.72rem}.logo{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,5rem);letter-spacing:.07em;margin:8px 0;color:#fff1c7;text-shadow:0 5px 25px #000}.subtitle{color:#c1d5dc;margin:0 0 22px;text-align:center}.map{width:min(950px,96vw);height:auto;filter:drop-shadow(0 22px 30px #0009)}.island{cursor:pointer;transition:filter .2s,transform .2s;transform-box:fill-box;transform-origin:center}.island:hover{filter:brightness(1.3) drop-shadow(0 0 12px #ffe5a1);transform:translateY(-5px)}.island-label{font-weight:800;font-size:17px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#142332;stroke-width:4px;stroke-linejoin:round}.hint{color:#d2e5e9;font-size:.9rem;margin-top:8px;text-align:center}.world-screen{position:relative;flex-direction:column;min-height:100vh;background:#101f2b}.topbar{z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:#081522eF;border-bottom:1px solid #ffffff24}.topbar h2{font:700 1.25rem Georgia,serif;color:var(--gold);margin:0}.back{border:1px solid #ffffff55;border-radius:999px;padding:9px 15px;background:#142a3b;color:white}.scene-wrap{position:relative;flex:1;min-height:470px;overflow:hidden;background:#4c8d9a}.scene{width:100%;height:100%;min-height:470px;display:block}.scene-caption{position:absolute;left:20px;bottom:18px;padding:12px 16px;border-radius:14px;background:#081522c9;border:1px solid #ffffff35;max-width:min(420px,90%)}.scene-caption h3{font:700 1.5rem Georgia,serif;margin:0 0 4px;color:#ffe4a3}.scene-caption p{margin:0;color:#e4eef0}.footer{padding:10px;text-align:center;color:#9bb4c0;font-size:.8rem;background:#081522}.island-card{fill:#fff;stroke:#ffffff66;stroke-width:2}.star{fill:#fff6ce;opacity:.8;animation:twinkle 3s infinite alternate}@keyframes twinkle{to{opacity:.2}}@media(max-width:600px){.topbar{padding:10px}.scene-caption{left:10px;bottom:10px}.island-label{font-size:15px}}
+</style>
+</head>
+<body>
+<section id="mapScreen" class="screen map-screen active">
+<div class="eyebrow">Un monde • cinq horizons</div><h1 class="logo">MYSTIC ISLAND</h1><p class="subtitle">Choisis une île sur la carte pour découvrir son monde.</p>
+<svg class="map" viewBox="0 0 900 540" role="img" aria-label="Carte des cinq îles">
+<defs>
+ <radialGradient id="sea"><stop stop-color="#4b9ba8"/><stop offset="1" stop-color="#123d59"/></radialGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#a5d98a"/><stop offset="1" stop-color="#397c63"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path d="M35 265 Q80 65 270 90 Q400 5 555 80 Q760 25 860 205 Q930 360 760 460 Q560 555 360 470 Q120 530 35 365Z" fill="url(#sea)" stroke="#77c7c9" stroke-opacity=".35" stroke-width="4"/>
+<g opacity=".25" fill="none" stroke="#b5edf0" stroke-width="3"><path d="M60 190q90-40 180 0t180 0t180 0t180 0"/><path d="M90 390q90-40 180 0t180 0t180 0t180 0"/></g>
+<g class="island" onclick="enterIsland(0)">
+<ellipse cx="205" cy="190" rx="105" ry="57" fill="#061b2b" opacity=".35" filter="url(#shadow)"/><path d="M105 185 Q130 120 200 128 Q270 102 302 169 Q315 221 250 245 Q170 260 115 225Z" fill="#4b8c5c" stroke="#d4e9a4" stroke-width="5"/><path d="M140 180q20-58 72-32l40 43-35 32-66-4z" fill="#80c97e"/><path d="M193 153l22-42 24 44" fill="#e5f0e7"/><circle cx="158" cy="207" r="10" fill="#d4c77a"/><text x="208" y="286" class="island-label">Royaume d'Émeraude</text>
+</g>
+<g class="island" onclick="enterIsland(1)">
+<ellipse cx="650" cy="145" rx="105" ry="54" fill="#061b2b" opacity=".35" filter="url(#shadow)"/><path d="M545 145 Q565 80 640 88 Q720 70 755 132 Q765 192 695 210 Q605 230 550 184Z" fill="#bd8050" stroke="#f0c78b" stroke-width="5"/><path d="M580 151l40-56 25 54 40-37 27 60z" fill="#e5bd83"/><path d="M590 177q60-25 125 0" fill="none" stroke="#f6d8a1" stroke-width="8"/><text x="650" y="250" class="island-label">Île des Sables</text>
+</g>
+<g class="island" onclick="enterIsland(2)">
+<ellipse cx="690" cy="365" rx="110" ry="57" fill="#061b2b" opacity=".35" filter="url(#shadow)"/><path d="M580 365 Q600 300 670 300 Q760 280 790 350 Q805 410 730 433 Q640 450 585 405Z" fill="#477e9a" stroke="#b5e5ee" stroke-width="5"/><path d="M615 370l35-60 35 60 30-48 43 70z" fill="#d7f1f4"/><path d="M615 398q70 20 140-5" fill="none" stroke="#c3f0f1" stroke-width="8"/><text x="690" y="474" class="island-label">Île des Brumes</text>
+</g>
+<g class="island" onclick="enterIsland(3)">
+<ellipse cx="300" cy="390" rx="110" ry="55" fill="#061b2b" opacity=".35" filter="url(#shadow)"/><path d="M190 385 Q210 315 285 315 Q370 300 400 370 Q410 430 335 452 Q240 465 195 425Z" fill="#6b9b52" stroke="#d4e5a0" stroke-width="5"/><path d="M220 390q20-65 65-55q50-5 78 65" fill="#47764a"/><g fill="#e8a3a2"><circle cx="260" cy="355" r="17"/><circle cx="320" cy="348" r="21"/><circle cx="355" cy="385" r="14"/></g><text x="300" y="492" class="island-label">Forêt des Songes</text>
+</g>
+<g class="island" onclick="enterIsland(4)">
+<ellipse cx="445" cy="270" rx="100" ry="54" fill="#061b2b" opacity=".35" filter="url(#shadow)"/><path d="M345 270 Q365 205 430 205 Q510 190 545 255 Q550 315 475 335 Q390 348 350 305Z" fill="#796b9c" stroke="#d6c8ed" stroke-width="5"/><path d="M380 278l35-56 30 47 35-62 32 72z" fill="#cbbfe7"/><circle cx="470" cy="250" r="13" fill="#fff1c4"/><text x="445" y="377" class="island-label">Île Céleste</text>
+</g>
+<g fill="#fff"><circle class="star" cx="420" cy="80" r="4"/><circle class="star" cx="500" cy="420" r="3"/><circle class="star" cx="95" cy="300" r="4"/><circle class="star" cx="810" cy="260" r="3"/></g>
+</svg>
+<p class="hint">Clique sur le nom d'une île pour y entrer.</p>
+</section>
+<section id="worldScreen" class="screen world-screen">
+<header class="topbar"><button class="back" onclick="showMap()">← Carte des îles</button><h2 id="worldTitle">Monde</h2><span>✦ Mystic Island</span></header>
+<div class="scene-wrap"><svg id="worldScene" class="scene" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice"></svg><div class="scene-caption"><h3 id="captionTitle"></h3><p id="captionText"></p></div></div>
+<div class="footer">Première exploration — les cinq mondes sont en construction.</div>
+</section>
+<script>
+const islands=[
+{name:"Royaume d'Émeraude",desc:"Une vallée verdoyante, des collines lumineuses et un ancien royaume au cœur de la nature.",sky:["#8ed4e5","#e4f3c1"],ground:"#4f995d",far:"#74ad72",hill:"#3d8050",accent:"#d9e6a0",type:"forest",sun:"#fff1ad"},
+{name:"Île des Sables",desc:"Un désert doré avec des dunes, des falaises et des ruines oubliées.",sky:["#f6c17e","#f9e5b0"],ground:"#d39a55",far:"#c58b4e",hill:"#a96f3d",accent:"#f3d18c",type:"desert",sun:"#fff0bd"},
+{name:"Île des Brumes",desc:"Des montagnes froides, des cascades et une mer enveloppée de brume.",sky:["#9ac6d5","#d8e6e9"],ground:"#557f91",far:"#7dabb7",hill:"#3e6479",accent:"#e1f3f5",type:"ice",sun:"#f1ffff"},
+{name:"Forêt des Songes",desc:"Une forêt enchantée aux arbres géants et aux fleurs étranges.",sky:["#b5a2cf","#f2c6d4"],ground:"#527b55",far:"#806e9c",hill:"#385f4b",accent:"#f1a9c8",type:"magic",sun:"#ffe1f2"},
+{name:"Île Céleste",desc:"Des sommets suspendus dans les nuages, baignés d'une lumière mystérieuse.",sky:["#596baf","#d2b7e7"],ground:"#7771a8",far:"#8f8bc0",hill:"#4c5189",accent:"#e7d7ff",type:"sky",sun:"#fff0bc"}
+];
+function showMap(){document.getElementById('worldScreen').classList.remove('active');document.getElementById('mapScreen').classList.add('active')}
+function enterIsland(i){const d=islands[i];document.getElementById('mapScreen').classList.remove('active');document.getElementById('worldScreen').classList.add('active');document.getElementById('worldTitle').textContent=d.name;document.getElementById('captionTitle').textContent=d.name;document.getElementById('captionText').textContent=d.desc;drawWorld(d)}
+function drawWorld(d){
+const svg=document.getElementById('worldScene');let s='';
+s+=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${d.sky[0]}"/><stop offset="1" stop-color="${d.sky[1]}"/></linearGradient><linearGradient id="land" x2="0" y2="1"><stop stop-color="${d.ground}"/><stop offset="1" stop-color="${d.hill}"/></linearGradient></defs><rect width="1200" height="650" fill="url(#sky)"/>`;
+s+=`<circle cx="930" cy="105" r="54" fill="${d.sun}" opacity=".9"/>`;
+for(let i=0;i<24;i++){let x=(i*173+80)%1250,y=45+(i*67)%220;s+=`<circle cx="${x}" cy="${y}" r="${2+(i%4)}" fill="#fff" opacity=".45"/>`}
+if(d.type==="ice"){for(let i=0;i<6;i++){let x=i*230-30;s+=`<path d="M${x} 390l125-250 145 250z" fill="${d.far}"/><path d="M${x+75} 240l50-100 55 100-54-25z" fill="#f1fbff"/>`}}
+else if(d.type==="desert"){for(let i=0;i<5;i++){let x=i*290-100;s+=`<path d="M${x} 430q120-210 300 0z" fill="${d.far}"/><path d="M${x+50} 370q90-90 180 0" fill="none" stroke="${d.accent}" stroke-width="8" opacity=".5"/>`}}
+else if(d.type==="sky"){for(let i=0;i<5;i++){let x=i*260-70;s+=`<path d="M${x} 380l120-190 130 190z" fill="${d.far}"/><path d="M${x+70} 275l50-85 60 85z" fill="#e7ddff"/><ellipse cx="${x+120}" cy="420" rx="120" ry="25" fill="#eee8ff"/>`}}
+else{for(let i=0;i<6;i++){let x=i*240-50;s+=`<path d="M${x} 410q90-220 210 0z" fill="${d.far}"/>`}}
+s+=`<path d="M0 430 Q180 365 360 430 T720 420 T1200 415 V650 H0Z" fill="${d.ground}"/><path d="M0 500q240-80 460 0t740-10v160H0Z" fill="${d.hill}"/>`;
+if(d.type==="forest"||d.type==="magic"){
+for(let i=0;i<18;i++){let x=i*74+15,y=400+(i%3)*18,sz=42+(i%4)*9;s+=`<rect x="${x-7}" y="${y}" width="14" height="65" rx="5" fill="#684d38"/><circle cx="${x}" cy="${y-12}" r="${sz}" fill="${d.type==="magic"?(i%2?"#9a76b2":"#b77caa"):(i%2?"#34734b":"#5e9b57")}"/><circle cx="${x-12}" cy="${y-22}" r="9" fill="${d.accent}" opacity=".65"/>`}}
+if(d.type==="desert"){for(let i=0;i<8;i++){let x=80+i*145;s+=`<path d="M${x} 470q-18-45 0-80q18 35 0 80m0-45q-35-25-45-5m45 12q32-28 44-8" stroke="#416e50" stroke-width="10" fill="none" stroke-linecap="round"/>`}}
+if(d.type==="ice"){for(let i=0;i<9;i++){let x=70+i*135;s+=`<path d="M${x} 505l-20-70 20-42 20 42z" fill="#d4f4f7" opacity=".85"/>`}}
+if(d.type==="sky"){for(let i=0;i<6;i++){let x=80+i*210;s+=`<ellipse cx="${x}" cy="460" rx="65" ry="18" fill="#ddd8f6"/><path d="M${x-40} 450l40-55 40 55z" fill="#a5a1d2"/>`}}
+/* petite architecture originale */
+s+=`<g><path d="M510 440v-115l65-55 65 55v115z" fill="#d8c49b" stroke="#725c4a" stroke-width="7"/><path d="M495 330l80-75 80 75z" fill="#805c55"/><rect x="555" y="370" width="42" height="70" rx="20" fill="#51415a"/><rect x="525" y="345" width="24" height="34" fill="#8bc5d2"/><rect x="610" y="345" width="24" height="34" fill="#8bc5d2"/><path d="M575 255v-50" stroke="#f4e2b2" stroke-width="7"/><path d="M575 205l35 13-35 13z" fill="${d.accent}"/></g>`;
+s+=`<path d="M0 565q260-65 490-10t710-5v100H0Z" fill="#243c3a" opacity=".25"/><path d="M0 610q240-30 450 0t750-8" stroke="${d.accent}" stroke-width="5" opacity=".4" fill="none"/>`;
+svg.innerHTML=s;
+}
+</script>
+</body></html>
