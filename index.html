@@ -21,6 +21,14 @@
 <div id="toast"></div><div id="cross"></div>
 <div id="mobile"><div id="pad"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div><div id="actions"><button data-key="Space">SAUT</button><button data-key="ShiftLeft">RUN</button></div></div>
 <div id="start"><div class="panel"><div id="brand">UNE AVENTURE COMMENCE</div><h1>MYSTIC ISLAND</h1><p>Bienvenue dans le <b>Royaume d'Émeraude</b>.<br>Explore Valdor, parle à Aelys, trouve les 5 cristaux et active le portail ancien.</p><p style="font-size:12px">PC : ZQSD / WASD · Espace pour sauter · souris pour tourner la caméra<br>Mobile : boutons à l'écran · glisse sur l'écran pour tourner la caméra</p><button id="play">ENTRER DANS LE ROYAUME</button></div></div>
+<script>
+window.mysticStarted = false;
+document.getElementById('play').addEventListener('click', function () {
+  window.mysticStarted = true;
+  document.getElementById('start').style.display = 'none';
+  window.dispatchEvent(new Event('mystic-start'));
+});
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c9d4);scene.fog=new THREE.Fog(0x91c9d4,42,135);
@@ -78,14 +86,14 @@ const crystals=[];const crystalPositions=[[-17,1,-1],[18,1,17],[-22,1,19],[24,1,
 for(const [x,y,z] of crystalPositions){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.OctahedronGeometry(.9),new THREE.MeshStandardMaterial({color:0x69ffe0,emissive:0x1a9c7a,emissiveIntensity:1.8,metalness:.25,roughness:.2}));c.position.y=1.3;c.castShadow=true;g.add(c);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.045,8,24),gold);ring.rotation.x=Math.PI/2;ring.position.y=1.25;g.add(ring);g.position.set(x,0,z);scene.add(g);crystals.push({g,got:false})}
 // portal
 const portal=new THREE.Group();scene.add(portal);portal.position.set(0,0,-44);const frame=new THREE.Mesh(new THREE.TorusGeometry(3.1,.35,12,32),gold);frame.position.y=3.2;portal.add(frame);const inner=new THREE.Mesh(new THREE.CircleGeometry(2.8,32),new THREE.MeshBasicMaterial({color:0x4bd7ca,transparent:true,opacity:.18,side:THREE.DoubleSide}));inner.position.y=3.2;portal.add(inner);for(let x of [-3.2,3.2]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.3,.5,6.4,8),stone);p.position.set(x,3.2,0);portal.add(p)}portal.visible=false;
-let collected=0,started=false,yVel=0,onGround=true,angle=0,pitch=.25,toastTimer=0,dialogue=false;const keys={};const hint=document.getElementById('hint'),toast=document.getElementById('toast');
+let collected=0,started=window.mysticStarted,yVel=0,onGround=true,angle=0,pitch=.25,toastTimer=0,dialogue=false;const keys={};const hint=document.getElementById('hint'),toast=document.getElementById('toast');
 function say(t){toast.textContent=t;toast.style.opacity=1;toastTimer=2.8}
 function updateUI(){document.getElementById('count').textContent=collected;document.getElementById('objective').textContent=collected<5?'Objectif : retrouve les 5 cristaux émeraude':'Objectif : rejoins le portail ancien';}
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code==='KeyE'&&started){if(player.position.distanceTo(npc.position)<4){dialogue=!dialogue;hint.textContent=dialogue?'Aelys : « Les cinq cristaux réveilleront le portail. Explore l’île, ils sont cachés dans tout le royaume ! »':'Approche-toi d’Aelys et appuie sur E pour lui parler.';say(dialogue?'Aelys te confie une mission !':'Bonne exploration !')}else if(player.position.distanceTo(portal.position)<5&&collected===5){say('Le portail est activé ! Démo terminée — bravo, aventurier !');hint.textContent='Tu as terminé la première exploration du Royaume d’Émeraude.'}}});
 addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY});addEventListener('pointerup',()=>dragging=false);addEventListener('pointermove',e=>{if(!dragging||!started)return;angle-=(e.clientX-lastX)*.006;pitch=Math.max(-.05,Math.min(.75,pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});
-document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none';say('Bienvenue ! Trouve Aelys près de la fontaine.');};
+window.addEventListener('mystic-start',()=>{started=true;say('Bienvenue ! Trouve Aelys près de la fontaine.');});if(started){say('Bienvenue ! Trouve Aelys près de la fontaine.');}
 const clock=new THREE.Clock();const forward=new THREE.Vector3(),right=new THREE.Vector3(),move=new THREE.Vector3();let walkCycle=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
 clouds.forEach((cloud)=>{cloud.position.x+=cloud.userData.speed*dt;if(cloud.position.x>62)cloud.position.x=-62});crystals.forEach((o,i)=>{if(!o.got){o.g.rotation.y+=dt*1.2;o.g.position.y=Math.sin(t*2+i)*.18;const d=player.position.distanceTo(o.g.position);if(d<2.1){o.got=true;scene.remove(o.g);collected++;updateUI();say('Cristal émeraude récupéré !');if(collected===5){portal.visible=true;say('Les 5 cristaux sont réunis ! Le portail est ouvert.')}}}});
