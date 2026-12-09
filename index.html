@@ -10,12 +10,6 @@
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:16px;text-shadow:0 2px 5px #0008}
 .card{background:#102b35d9;border:1px solid #d6f3d355;border-radius:14px;padding:11px 15px;backdrop-filter:blur(8px);box-shadow:0 8px 24px #0003}#title{font-weight:900;letter-spacing:.12em;color:#c9f5c5}#objective{font-size:13px;margin-top:4px;color:#e3f0df}#count{font-weight:800;color:#ffe99c}
 #hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90vw;text-align:center;font-size:13px;pointer-events:none}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#386c61eF,#0b2028f5);padding:20px;z-index:3}
-#start section{width:min(520px,94vw);text-align:center;padding:30px 24px;background:#102b35eF;border:1px solid #c9f5c566;border-radius:22px;box-shadow:0 24px 80px #0008}
-h1{font-size:clamp(30px,8vw,52px);line-height:1;margin:12px 0;color:#d8f8c8;letter-spacing:.04em}
-#start p{line-height:1.6;color:#d8e9df}button{border:1px solid #e5ffd777;border-radius:12px;background:#4b965a;color:#fff;font-weight:800;padding:14px 22px;font-size:16px;cursor:pointer}button:active{transform:scale(.97)}
-#mobile{position:fixed;bottom:20px;left:16px;display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,46px);gap:5px;z-index:2}
-#mobile button{padding:0;background:#102b35d9;touch-action:none}#mobile .blank{visibility:hidden}
 @media(max-width:700px){#mobile{display:grid}#hint{bottom:135px}#hud{padding:10px}#title{font-size:12px}}
 </style>
 </head>
@@ -24,12 +18,11 @@ h1{font-size:clamp(30px,8vw,52px);line-height:1;margin:12px 0;color:#d8f8c8;lett
 <div id="hud"><div class="card"><div id="title">MYSTIC ISLAND</div><div id="objective">Explore le Royaume d'Émeraude</div></div><div class="card">✧ Cristaux : <span id="count">0 / 5</span></div></div>
 <div id="hint" class="card">Trouve les 5 cristaux émeraude.</div>
 <div id="mobile"><span class="blank"></span><button data-key="KeyW">▲</button><span class="blank"></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div>
-<div id="start"><section><div id="title">UNE AVENTURE COMMENCE</div><h1>MYSTIC ISLAND</h1><p>Bienvenue dans le Royaume d'Émeraude.<br>Explore l'île, découvre Valdor et retrouve les cinq cristaux.</p><p style="font-size:12px">Déplacement : ZQSD / WASD ou les flèches. Sur mobile, utilise les boutons.</p><button id="play" type="button">ENTRER DANS LE ROYAUME</button></section></div>
 <script>
 (()=>{
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
-const start=document.getElementById('start'),play=document.getElementById('play'),count=document.getElementById('count'),objective=document.getElementById('objective'),hint=document.getElementById('hint');
-let w=0,h=0,dpr=1,started=false,last=0;
+const count=document.getElementById('count'),objective=document.getElementById('objective'),hint=document.getElementById('hint');
+let w=0,h=0,dpr=1,started=true,last=0;
 const keys=Object.create(null),player={x:0,y:0,r:15,speed:230};
 const crystals=[{x:-360,y:-170},{x:330,y:250},{x:-420,y:300},{x:430,y:-260},{x:0,y:-510}];
 let collected=0;
@@ -38,7 +31,7 @@ addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-play.addEventListener('click',()=>{started=true;start.style.display='none';hint.textContent='Explore l’île et récupère les cinq cristaux.'});
+hint.textContent='Explore l’île et récupère les cinq cristaux.';
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
 function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
 function tree(x,y,s=1){ellipse(x,y+12*s,24*s,10*s,'#244d3b');polygon([[x,y-36*s],[x-24*s,y+5*s],[x+24*s,y+5*s]],'#236548');polygon([[x,y-52*s],[x-19*s,y-12*s],[x+19*s,y-12*s]],'#388654');ellipse(x-7*s,y-22*s,5*s,3*s,'#77b96b')}
