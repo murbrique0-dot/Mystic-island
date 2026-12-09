@@ -10,77 +10,71 @@
 <body>
 <section id="mapScreen" class="screen map-screen active">
 <div class="eyebrow">Un monde • cinq horizons</div><h1 class="logo">MYSTIC ISLAND</h1><p class="subtitle">Choisis une île sur la carte pour découvrir son monde.</p>
-<svg class="map" viewBox="0 0 1000 650" role="img" aria-label="Carte illustrée des cinq îles de Mystic Island">
+<svg class="map" viewBox="0 0 1100 700" role="img" aria-label="Carte illustrée de l'archipel Mystic Island">
 <defs>
- <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#1b7890"/><stop offset=".55" stop-color="#14536f"/><stop offset="1" stop-color="#0b304b"/></linearGradient>
- <linearGradient id="parchment" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#d2b77e"/></linearGradient>
- <filter id="mapShadow"><feGaussianBlur stdDeviation="10"/></filter>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <pattern id="waves" width="85" height="50" patternUnits="userSpaceOnUse"><path d="M0 25q18-12 36 0t36 0" fill="none" stroke="#a8e0d7" stroke-opacity=".13" stroke-width="2"/></pattern>
+<linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#23677a"/><stop offset="1" stop-color="#092d43"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f4e7c5"/><stop offset="1" stop-color="#cdb681"/></linearGradient>
+<pattern id="waves" width="70" height="48" patternUnits="userSpaceOnUse"><path d="M0 20q18-10 36 0t36 0M-20 40q18-10 36 0t36 0" fill="none" stroke="#b5ded5" stroke-opacity=".2" stroke-width="2"/></pattern>
+<filter id="shade"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#000" flood-opacity=".45"/></filter>
 </defs>
-<rect x="12" y="12" width="976" height="626" rx="28" fill="#071b2a" opacity=".55" filter="url(#mapShadow)"/>
-<rect x="18" y="12" width="964" height="615" rx="26" fill="url(#ocean)" stroke="#d7bd80" stroke-width="5"/>
-<rect x="28" y="22" width="944" height="595" rx="20" fill="url(#waves)" stroke="#f1dda8" stroke-opacity=".55" stroke-width="2"/>
-<path d="M55 300q100-70 200 0t200 0t200 0t200 0" fill="none" stroke="#b6e7dc" stroke-opacity=".25" stroke-width="3" stroke-dasharray="8 15"/>
-<path d="M75 500q120-70 240 0t240 0t240 0" fill="none" stroke="#b6e7dc" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 17"/>
-<text x="500" y="54" text-anchor="middle" class="map-name">ATLAS DES CINQ ROYAUMES</text>
-<text x="500" y="77" text-anchor="middle" class="map-note">Chaque île cache un monde à découvrir</text>
-<!-- routes maritimes -->
-<g fill="none" stroke="#f6dfa2" stroke-width="2.5" stroke-dasharray="7 9" opacity=".8"><path d="M240 205Q360 120 495 270T755 160"/><path d="M495 270Q390 410 265 480"/><path d="M495 270Q640 410 770 470"/></g>
-<!-- Royaume d'Émeraude -->
+<rect x="8" y="8" width="1084" height="684" rx="24" fill="url(#paper)" stroke="#e0c994" stroke-width="8" filter="url(#shade)"/>
+<rect x="20" y="20" width="1060" height="660" rx="16" fill="url(#ocean)" stroke="#f4e5bf" stroke-width="2"/>
+<rect x="20" y="20" width="1060" height="660" rx="16" fill="url(#waves)"/>
+<g fill="none" stroke="#d6e8d8" stroke-opacity=".2" stroke-width="2"><path d="M30 150q150-70 300 0t300 0 300 0 180-10M0 470q170-70 340 0t340 0 340 0 150-10"/></g>
+<text x="550" y="56" text-anchor="middle" fill="#f5e9c9" font-family="Georgia,serif" font-size="28" letter-spacing="5">MYSTIC ISLAND</text>
+<text x="550" y="80" text-anchor="middle" fill="#d3e6df" font-size="11" letter-spacing="4">ATLAS DE L'ARCHIPEL • CINQ TERRES À EXPLORER</text>
+<g fill="none" stroke="#f4dba2" stroke-width="2.5" stroke-dasharray="6 9" opacity=".8"><path d="M245 225Q400 105 550 265T855 180M550 265Q415 420 265 525M550 265Q710 425 860 525M265 525Q560 630 860 525"/></g>
+<!-- EMERALD: detailed organic land -->
 <g class="island" onclick="enterIsland(0)">
-<ellipse cx="225" cy="202" rx="130" ry="66" fill="#061c2b" opacity=".45" filter="url(#mapShadow)"/>
-<path d="M95 200Q105 146 157 137Q182 99 232 126Q280 105 321 150Q370 180 337 225Q326 271 267 272Q215 295 160 263Q111 258 95 200Z" fill="#3d8154" stroke="#c4d994" stroke-width="5"/>
-<path d="M120 206Q160 147 199 168Q244 117 288 174Q320 202 286 238Q226 260 170 241Z" fill="#72b86a"/>
-<path d="M170 183l25-49 27 50 30-38 34 53" fill="#e9f0d2" stroke="#fff" stroke-width="3"/>
-<g fill="#285d42"><circle cx="142" cy="220" r="16"/><circle cx="306" cy="218" r="17"/><circle cx="265" cy="246" r="13"/></g>
-<path d="M183 229q43-34 85 0" fill="none" stroke="#b6e7b0" stroke-width="9" stroke-linecap="round"/>
-<g transform="translate(205 194)"><path d="M-13 24v-38l13-14 13 14v38z" fill="#e6d2a0" stroke="#755f45" stroke-width="3"/><path d="M-19-12L0-35 19-12Z" fill="#a65f48"/></g>
-<rect x="105" y="285" width="240" height="38" rx="19" fill="#173d36" stroke="#d9e6ad" stroke-width="2"/><text x="225" y="310" class="island-label">Royaume d'Émeraude</text>
+<path d="M85 225l25-55 48-19 25-50 55-12 43 28 51-6 43 35 5 48 36 33-20 50-53 14-28 44-68 0-39 32-53-17-48 7-44-39-38-8z" fill="#9e9368" opacity=".6" transform="translate(0 9)"/>
+<path d="M85 225l25-55 48-19 25-50 55-12 43 28 51-6 43 35 5 48 36 33-20 50-53 14-28 44-68 0-39 32-53-17-48 7-44-39-38-8z" fill="#477c4d" stroke="#e2d1a1" stroke-width="5"/>
+<path d="M122 222l27-46 50-18 25-43 44 15 30-4 43 37-5 38 30 27-32 35-48 4-30 40-52-12-38 20-36-28-36-7z" fill="#83ad62"/>
+<path d="M150 222q60-44 105-5t105-6" fill="none" stroke="#61b9c1" stroke-width="12" stroke-linecap="round"/>
+<g fill="#dce5c3" stroke="#526e4b" stroke-width="2"><path d="M155 170l30-58 32 58zM207 157l35-73 38 73zM264 171l29-54 31 54z"/></g><g fill="#fff4d8"><path d="M173 142l12-30 17 30-16-7zM226 122l16-38 19 38-18-9z"/></g>
+<g fill="#285b3c"><path d="M120 260l16-37 17 37zM147 280l18-41 18 41zM324 270l17-39 18 39zM350 290l15-35 16 35zM252 314l17-38 17 38z"/></g>
+<path d="M235 242v-35l22-20 22 20v35z" fill="#dfc99b" stroke="#765a43" stroke-width="2"/><path d="M228 208l29-25 29 25z" fill="#a35f48"/>
+<text x="245" y="365" class="island-label">ROYAUME D'ÉMERAUDE</text><text x="245" y="384" text-anchor="middle" fill="#edf1d8" font-size="11" letter-spacing="2">FORÊTS • RIVIÈRES • VIEILLES TERRES</text>
 </g>
-<!-- Île des Sables -->
+<!-- DESERT -->
 <g class="island" onclick="enterIsland(1)">
-<ellipse cx="755" cy="164" rx="125" ry="62" fill="#061c2b" opacity=".45" filter="url(#mapShadow)"/>
-<path d="M635 165Q645 112 700 111Q749 76 788 113Q844 108 870 154Q889 199 837 224Q784 249 724 222Q656 224 635 165Z" fill="#b97b45" stroke="#f4d29a" stroke-width="5"/>
-<path d="M665 178Q697 112 747 146Q785 102 844 174Q806 209 754 195Q708 219 665 178Z" fill="#e3b56f"/>
-<path d="M683 170l42-67 27 59 43-45 39 67" fill="#f5d69c"/>
-<path d="M675 195q70-40 150-4" fill="none" stroke="#f6e0a6" stroke-width="8" stroke-linecap="round"/>
-<g fill="#477b50"><path d="M818 183q-12-28 0-47q12 19 0 47m0-24q-23-15-29-4m29 10q20-18 28-8" stroke="#477b50" stroke-width="5" fill="none"/></g>
-<rect x="650" y="250" width="210" height="38" rx="19" fill="#65452d" stroke="#f3d39b" stroke-width="2"/><text x="755" y="275" class="island-label">Île des Sables</text>
+<path d="M770 165l28-49 56-18 45 20 52-1 44 35 10 48-34 36-51 9-30 42-61-8-45 20-55-28-36-39 8-47z" fill="#c58f53" stroke="#f2d7a3" stroke-width="5"/>
+<path d="M796 171q45-73 102-22t101 8q-30 57-93 43t-108 26z" fill="#e8bd78"/>
+<path d="M785 205q74-46 143 2t95-7" fill="none" stroke="#f5dfa9" stroke-width="12"/>
+<path d="M820 228q68-38 120 2t83-1" fill="none" stroke="#a96e3c" stroke-width="5"/>
+<g fill="#e8c88d" stroke="#91653d" stroke-width="2"><path d="M860 162l26-47 27 47zM900 168l29-57 30 57z"/></g>
+<path d="M1000 218q-10-40 2-61q13 25 0 61m0-34q-24-22-37-13m39 25q22-27 37-18" fill="none" stroke="#416f4b" stroke-width="7"/>
+<text x="900" y="302" class="island-label">ÎLE DES SABLES</text><text x="900" y="321" text-anchor="middle" fill="#fff0cf" font-size="11" letter-spacing="2">DUNES • RUINES • OASIS</text>
 </g>
-<!-- Île Céleste -->
+<!-- CELESTIAL -->
 <g class="island" onclick="enterIsland(4)">
-<ellipse cx="500" cy="278" rx="117" ry="65" fill="#061c2b" opacity=".4" filter="url(#mapShadow)"/>
-<path d="M390 274Q403 225 450 222Q477 187 520 211Q574 204 606 251Q622 292 573 319Q514 344 461 319Q404 320 390 274Z" fill="#726b9c" stroke="#d9d0f2" stroke-width="5"/>
-<path d="M418 283l43-66 31 57 41-81 49 91z" fill="#bdb4df"/>
-<path d="M461 235l17-18 15 29-16-7zM520 222l13-29 19 32-18-8z" fill="#fff4e0"/>
-<g fill="#f3e7ff" opacity=".8"><ellipse cx="433" cy="319" rx="35" ry="9"/><ellipse cx="560" cy="327" rx="42" ry="10"/></g>
-<circle cx="548" cy="235" r="13" fill="#fff2c4" filter="url(#glow)"/>
-<rect x="393" y="365" width="214" height="38" rx="19" fill="#3d3a70" stroke="#d9d0f2" stroke-width="2"/><text x="500" y="390" class="island-label">Île Céleste</text>
+<path d="M455 260l29-49 52-24 49 20 42-5 41 42 1 47-43 29-47 31-63-13-49 16-51-35-27-35z" fill="#77709d" stroke="#e2d8f0" stroke-width="5"/>
+<path d="M480 260l36-57 37 35 39-66 42 68 30-27 27 57z" fill="#c9c0df"/>
+<path d="M516 228l12-29 26 35-22-9zM582 208l12-38 22 42-18-9z" fill="#fff7e9"/>
+<path d="M485 294q78-38 158 0" fill="none" stroke="#eee3ff" stroke-width="9" opacity=".8"/>
+<g fill="#fff1c5"><circle cx="554" cy="239" r="5"/><circle cx="616" cy="263" r="4"/><circle cx="535" cy="278" r="3"/></g>
+<text x="565" y="370" class="island-label">ÎLE CÉLESTE</text><text x="565" y="389" text-anchor="middle" fill="#eee4ff" font-size="11" letter-spacing="2">SOMMETS • NUAGES • MAGIE</text>
 </g>
-<!-- Forêt des Songes -->
+<!-- DREAM FOREST -->
 <g class="island" onclick="enterIsland(3)">
-<ellipse cx="260" cy="478" rx="130" ry="62" fill="#061c2b" opacity=".45" filter="url(#mapShadow)"/>
-<path d="M130 475Q143 422 194 413Q226 378 270 409Q322 386 362 433Q397 476 353 513Q307 546 250 526Q174 541 143 507Z" fill="#426c4e" stroke="#c5d69a" stroke-width="5"/>
-<path d="M158 476Q187 419 232 451Q271 400 313 449Q353 465 329 505Q260 526 190 511Z" fill="#6f965e"/>
-<g fill="#b87eb3" stroke="#f3c8df" stroke-width="3"><circle cx="205" cy="449" r="20"/><circle cx="260" cy="432" r="25"/><circle cx="313" cy="464" r="19"/></g>
-<g fill="#f6d7a8"><circle cx="205" cy="449" r="6"/><circle cx="260" cy="432" r="7"/><circle cx="313" cy="464" r="6"/></g>
-<path d="M177 494q80-34 154 0" fill="none" stroke="#b6d98b" stroke-width="8"/>
-<rect x="140" y="555" width="240" height="38" rx="19" fill="#3e4b3d" stroke="#d7d9a4" stroke-width="2"/><text x="260" y="580" class="island-label">Forêt des Songes</text>
+<path d="M115 545l22-42 49-17 39-35 56 11 39-18 54 32 18 43-30 42-56 9-46 35-54-12-54 8-40-30z" fill="#4c754f" stroke="#d3d9a7" stroke-width="5"/>
+<path d="M145 547q65-54 123-12t104-2" fill="none" stroke="#80bd8d" stroke-width="11"/>
+<g fill="#a77caf" stroke="#edcce8" stroke-width="3"><circle cx="185" cy="520" r="19"/><circle cx="245" cy="497" r="25"/><circle cx="310" cy="525" r="21"/></g><g fill="#fff0c7"><circle cx="185" cy="520" r="5"/><circle cx="245" cy="497" r="6"/><circle cx="310" cy="525" r="5"/></g>
+<g fill="#315c43"><path d="M145 546l15-36 16 36zM337 555l18-42 18 42zM273 570l14-32 15 32z"/></g>
+<text x="260" y="640" class="island-label">FORÊT DES SONGES</text><text x="260" y="659" text-anchor="middle" fill="#ead9e8" font-size="11" letter-spacing="2">ARBRES ANCIENS • FLEURS LUMINEUSES</text>
 </g>
-<!-- Île des Brumes -->
+<!-- MIST -->
 <g class="island" onclick="enterIsland(2)">
-<ellipse cx="775" cy="472" rx="135" ry="65" fill="#061c2b" opacity=".45" filter="url(#mapShadow)"/>
-<path d="M642 467Q655 415 710 413Q746 378 791 406Q850 391 889 443Q910 485 864 516Q808 543 750 522Q682 536 650 500Z" fill="#477f94" stroke="#c4e6eb" stroke-width="5"/>
-<path d="M669 480l41-69 35 58 41-88 52 90 28-44 30 59z" fill="#9dc5cf"/>
-<path d="M710 432l16-21 19 32-19-8zM786 420l18-39 23 42-21-11z" fill="#f1fbfa"/>
-<path d="M670 500q90-25 181 0" fill="none" stroke="#c7edf0" stroke-width="8" opacity=".8"/>
-<g fill="#dff4f4" opacity=".7"><ellipse cx="696" cy="430" rx="45" ry="12"/><ellipse cx="846" cy="451" rx="40" ry="10"/></g>
-<rect x="668" y="555" width="214" height="38" rx="19" fill="#284d60" stroke="#c4e6eb" stroke-width="2"/><text x="775" y="580" class="island-label">Île des Brumes</text>
+<path d="M750 540l17-50 45-24 35-39 57 12 47-14 51 37 20 45-27 46-57 12-40 35-60-11-52 7-39-28z" fill="#4c8292" stroke="#cde8e9" stroke-width="5"/>
+<path d="M782 540l34-75 31 49 42-91 45 88 28-45 39 74z" fill="#a9cdd2"/>
+<path d="M812 496l4-31 31 49-22-9zM889 463l0-40 29 51-22-10z" fill="#f4ffff"/>
+<path d="M766 551q86-32 180 0t83-2" fill="none" stroke="#d9f0ef" stroke-width="9" opacity=".8"/>
+<g fill="#e8f7f5" opacity=".55"><ellipse cx="815" cy="469" rx="45" ry="10"/><ellipse cx="945" cy="490" rx="50" ry="11"/></g>
+<text x="870" y="640" class="island-label">ÎLE DES BRUMES</text><text x="870" y="659" text-anchor="middle" fill="#e5f3f4" font-size="11" letter-spacing="2">GLACIERS • SOMMETS • BRUME</text>
 </g>
-<!-- rose des vents -->
-<g transform="translate(925 92)" opacity=".85"><circle r="34" fill="#0b3449" stroke="#e6d4a7" stroke-width="2"/><path d="M0-27L8 0 0 27-8 0Z" fill="#f1dfb2"/><path d="M-27 0L0-8 27 0 0 8Z" fill="#6eb0b5"/><text y="-42" text-anchor="middle" fill="#f6e8c2" font-size="12" font-weight="bold">N</text></g>
-<text x="52" y="594" class="map-name">✦ CLIQUE SUR UNE ÎLE POUR PARTIR À L'AVENTURE ✦</text>
+<!-- Compass and map scale -->
+<g transform="translate(1015 100)"><circle r="40" fill="#0b3448" stroke="#e8d6ad" stroke-width="2"/><circle r="29" fill="none" stroke="#e8d6ad" stroke-opacity=".7"/><path d="M0-33L9 0 0 33-9 0z" fill="#f0dfb8"/><path d="M-33 0L0-9 33 0 0 9z" fill="#70aeb2"/><text y="-49" text-anchor="middle" fill="#f6e8c7" font-size="13">N</text></g>
+<g transform="translate(55 660)" stroke="#ead9b4" fill="#ead9b4"><path d="M0 0h150M0-5v10M75-5v10M150-5v10" stroke-width="2"/><text x="75" y="-12" text-anchor="middle" font-size="10" letter-spacing="2">ÉCHELLE • 100 LIEUES</text></g>
+<text x="550" y="695" text-anchor="middle" fill="#d7e8df" font-size="11" letter-spacing="3">CLIQUE SUR UNE ÎLE POUR EXPLORER SON TERRITOIRE</text>
 </svg>
 <p class="hint">Clique sur le nom d'une île pour y entrer.</p>
 </section>
